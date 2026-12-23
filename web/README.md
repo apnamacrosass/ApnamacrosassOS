@@ -4,7 +4,7 @@
 
 ## Tests
 
-From `ApnaMacrosass/`, with the three packages, `pytest` and Playwright installed:
+From the repository root, with the three packages, `pytest` and Playwright installed:
 
 ```bash
 python -m pytest --import-mode=importlib cybersecurity ai web
