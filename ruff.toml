@@ -7,3 +7,4 @@ ignore = ["RUF001", "RUF002", "RUF003"] # look-alike letters are the subject of 
 
 [lint.per-file-ignores]
 "**/tests/*" = ["S101", "S105", "S106", "S104", "S310", "RUF012", "B017", "PT011"]
+"os/tests/*" = ["S"] # developer tool that starts QEMU on purpose

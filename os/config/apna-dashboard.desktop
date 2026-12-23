@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Apna AI
+Name[hi]=अपना AI
+Comment=Ask Apna AI and check links
+Comment[hi]=अपना AI से पूछें और लिंक जाँचें
+Exec=/usr/bin/apna-dashboard
+Icon=apna-logo
+Categories=Utility;
+Keywords=AI;link;QR;security;
+StartupNotify=true

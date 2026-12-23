@@ -1,6 +1,7 @@
 # APNAMACROSASS: Ecosystem Blueprint
 
-> **Status:** a first **prototype** of Apna AI, Link Inspector and a local dashboard works.
+> **Status:** a first **prototype** of Apna AI, Link Inspector and a local dashboard works, and an **alpha** live ISO of
+> the OS boots in a virtual machine. It has not been tried on a real computer and has no installer.
 > Everything else in this folder is **design only**. Each module README states its own status.
 
 ## Try the prototype
@@ -19,6 +20,7 @@ your computer. Without a model, Link Inspector still works; `--demo` adds a clea
 | Link Inspector | [cybersecurity/link-inspector](cybersecurity/link-inspector) | Pattern checks, safe redirect tracing, local blocklist, QR |
 | Apna AI | [ai](ai) | Local-first router, approval before cloud, document search |
 | Dashboard | [web](web) | Hinglish, Hindi, English; runs on this computer only |
+| Live OS image | [os](os) | Ubuntu 26.04 base, KDE Plasma 6, Apna theme; build and limits are described there |
 
 APNAMACROSASS is a planned, modular, security-first computing ecosystem made of five
 product lines that share one design language and one set of APIs:

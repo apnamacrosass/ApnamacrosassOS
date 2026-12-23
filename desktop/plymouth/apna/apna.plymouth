@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Apna Graphite
+Description=APNAMACROSASS boot screen
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/apna
+ScriptFile=/usr/share/plymouth/themes/apna/apna.script

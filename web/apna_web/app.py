@@ -3,6 +3,11 @@
 import argparse
 import os
 import secrets
+import subprocess
+import tempfile
+import threading
+import time
+import urllib.request
 from pathlib import Path
 
 import uvicorn
@@ -76,10 +81,35 @@ def backends_from_env(demo: bool) -> list[Backend]:
     return out
 
 
+def open_browser(url: str, port: int, opened: threading.Event) -> tempfile.TemporaryDirectory:
+    """Open the private link. It goes through a private file, because other users can read
+    the arguments of a running program. The file is removed once the dashboard has loaded,
+    however slow the computer is, or when this program ends."""
+    folder = tempfile.TemporaryDirectory(prefix="apna-", dir=os.environ.get("XDG_RUNTIME_DIR"))
+    page = Path(folder.name) / "open.html"
+    page.write_text(f'<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url={url}">')
+
+    def wait_and_open() -> None:
+        opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+        for _ in range(60):
+            try:
+                opener.open(f"http://127.0.0.1:{port}/", timeout=1).close()
+                break
+            except OSError:
+                time.sleep(0.5)
+        subprocess.run(["xdg-open", str(page)], check=False)  # noqa: S603, S607
+        opened.wait()
+        folder.cleanup()
+
+    threading.Thread(target=wait_and_open, daemon=True).start()
+    return folder
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(prog="apna", description="Start the Apna dashboard on this computer.")
     ap.add_argument("--port", type=int, default=8800)
     ap.add_argument("--demo", action="store_true", help="add a fake model that returns fixed text")
+    ap.add_argument("--open", action="store_true", help="open the dashboard in the web browser")
     ap.add_argument("--blocklist", type=Path, help="text file with known bad sites")
     ap.add_argument("--data", type=Path, default=Path.home() / ".local/share/apna")
     args = ap.parse_args()
@@ -95,9 +125,14 @@ def main() -> None:
     )
     inspector = Inspector(Blocklist.from_file(args.blocklist) if args.blocklist else None)
     # The part after '#' is never sent to a server or written to its logs.
-    print("\n  Apna is ready. Open this private link in your browser:\n", flush=True)
-    print(f"  http://127.0.0.1:{args.port}/#{state.app_token}.{state.approval_token}\n", flush=True)
+    url = f"http://127.0.0.1:{args.port}/#{state.app_token}.{state.approval_token}"
+    if args.open:
+        folder = open_browser(url, args.port, state.opened)  # kept until the program ends
+    else:
+        print(f"\n  Apna is ready. Open this private link in your browser:\n\n  {url}\n", flush=True)
     uvicorn.run(create_app(state, inspector), host="127.0.0.1", port=args.port, log_level="warning")
+    if args.open:
+        folder.cleanup()
 
 
 if __name__ == "__main__":

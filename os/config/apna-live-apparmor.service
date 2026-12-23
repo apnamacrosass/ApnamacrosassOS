@@ -1,0 +1,18 @@
+# Ubuntu's apparmor.service does not run on a live system. The kernel still blocks browser
+# sandboxes that have no profile, so browsers would crash. Load only the small profiles that
+# allow a named program to build its sandbox; the protection itself stays on.
+[Unit]
+Description=Load AppArmor sandbox profiles on the live system
+DefaultDependencies=no
+After=local-fs.target
+Before=sysinit.target
+ConditionSecurity=apparmor
+ConditionPathExists=/rofs/etc/apparmor.d
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/lib/apna/live-apparmor
+
+[Install]
+WantedBy=sysinit.target

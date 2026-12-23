@@ -2,6 +2,7 @@
 
 import hmac
 import json
+import threading
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -61,6 +62,7 @@ class State:
     audit_path: Path | None = None
     mode: router.Mode = "local_only"
     approvals: Approvals = field(default_factory=Approvals)
+    opened: threading.Event = field(default_factory=threading.Event)  # set when an app has signed in
 
     def audit(self, event: str, **data) -> None:
         """Record metadata only. Prompts, answers and document text are never logged."""
@@ -78,6 +80,7 @@ def app_guard(state: State):
     def check(x_apna_token: Annotated[str | None, Header()] = None) -> None:
         if not _same(x_apna_token, state.app_token):
             raise HTTPException(401, "Missing or wrong app token.")
+        state.opened.set()
 
     return check
 

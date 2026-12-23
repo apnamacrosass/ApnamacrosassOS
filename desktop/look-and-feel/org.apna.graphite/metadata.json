@@ -1,0 +1,13 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Authors": [{ "Name": "APNAMACROSASS" }],
+        "Category": "",
+        "Description": "Dark graphite desktop with emerald accents",
+        "Id": "org.apna.graphite",
+        "License": "GPL-3.0-or-later",
+        "Name": "Apna Graphite",
+        "Version": "0.1"
+    },
+    "X-Plasma-APIVersion": "2"
+}
