@@ -34,7 +34,7 @@ the `root` and `iso` folders in the work folder first. `APNA_ZSTD=3` makes a sli
 ## Try it
 
 Write the ISO to a USB stick with any ISO writer (this erases the stick) and start the computer from it, or use a virtual
-machine with 4 GB of memory or more. "Try APNAMACROSASS" runs from the stick and has no installer.
+machine with 6 GB of memory (the size it was tested with). "Try APNAMACROSASS" runs from the stick and has no installer.
 The live user is `apna`, and its password is empty.
 
 ## Security defaults
