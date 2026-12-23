@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>APNAMACROSASS web</title>
+<meta name="claude:search" content="A web version of the APNAMACROSASS desktop that runs in a phone or computer browser. A person opens small apps in windows: a scam link checker, a QR code maker, notes and a calculator, in Hinglish, Hindi or English. Dark graphite and emerald desktop with a top bar and dock, also called a web OS or online desktop.">
+<meta name="description" content="Apna OS ka web version: link check, QR code, notes aur calculator.">
+<meta name="theme-color" content="#0b0e0d">
+<link rel="icon" href="logo.svg">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a href="#home" id="home-link"><img src="logo.svg" alt="" width="24" height="24"> <strong>APNAMACROSASS</strong></a>
+  <span class="tag">Web alpha</span>
+  <select id="lang" aria-label="Bhasha / Language"><option value="mix">Hinglish</option><option value="hi">हिन्दी</option><option value="en">English</option></select>
+  <time id="clock"></time>
+</header>
+
+<main id="desk">
+  <div id="home">
+    <h1 data-w="welcome"></h1>
+    <p data-w="welcomeText"></p>
+    <div id="grid"></div>
+  </div>
+
+  <section class="win" id="app-link">
+    <h2 data-t="linkTitle"></h2>
+    <p class="muted" data-t="linkIntro"></p>
+    <form id="link-form">
+      <label for="url" data-t="linkLabel"></label>
+      <input id="url" type="text" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="5000" placeholder="https://example.com">
+      <div class="row"><button class="primary" type="submit" data-t="check"></button><button type="button" id="to-qr" data-t="makeQr"></button></div>
+    </form>
+    <div id="result" aria-live="polite"></div>
+  </section>
+
+  <section class="win" id="app-qr">
+    <h2 data-w="qrTitle"></h2>
+    <p class="muted" data-w="qrIntro"></p>
+    <form id="qr-form">
+      <label for="qr-url" data-t="linkLabel"></label>
+      <input id="qr-url" type="text" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="5000" placeholder="https://example.com">
+      <div class="row"><button class="primary" type="submit" data-t="makeQr"></button></div>
+    </form>
+    <div id="qr-result" aria-live="polite"></div>
+  </section>
+
+  <section class="win" id="app-notes">
+    <div class="row top"><h2 data-w="notes"></h2><button type="button" id="note-new" data-w="noteNew"></button></div>
+    <div id="note-list"></div>
+    <label for="note-text" class="sr" data-w="noteLabel"></label>
+    <textarea id="note-text" rows="10" maxlength="100000"></textarea>
+    <div class="row top"><p class="muted" id="note-state" role="status"></p><button type="button" id="note-del" data-t="remove"></button></div>
+  </section>
+
+  <section class="win" id="app-calc">
+    <h2 data-w="calc"></h2>
+    <label for="calc-in" class="sr" data-w="calcLabel"></label>
+    <input id="calc-in" type="text" inputmode="decimal" autocomplete="off" maxlength="200" placeholder="0">
+    <output id="calc-out" for="calc-in" aria-live="polite"></output>
+    <div id="keys"></div>
+  </section>
+
+  <section class="win" id="app-about">
+    <h2 data-w="aboutTitle"></h2>
+    <p data-w="aboutWeb"></p>
+    <h3 data-w="aboutOnlyOs"></h3>
+    <ul><li data-w="os1"></li><li data-w="os2"></li><li data-w="os3"></li></ul>
+    <h3 data-t="privacy"></h3>
+    <p data-w="aboutPrivacy"></p>
+    <p><a href="https://github.com/apnamacrosass/ApnamacrosassOS" target="_blank" rel="noopener" data-w="source"></a></p>
+  </section>
+</main>
+
+<nav id="dock" aria-label="Apps"></nav>
+<script src="qrcode.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

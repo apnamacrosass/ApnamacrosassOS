@@ -14,6 +14,13 @@ Taken from the alpha OS running in a virtual machine.
 | **Installer** | **Login after installation** |
 | ![Installer with disk encryption](os/screenshots/installer.png) | ![Login screen](os/screenshots/login.png) |
 
+## Web version
+
+[`docs/`](docs) is a small web version for phones and computers: link check, QR code, notes and a calculator.
+It is not the full OS and has no AI. Everything runs in the visitor's browser. Any static host can serve the
+folder; on GitHub: Settings > Pages > Deploy from a branch > `main`, `/docs`.
+Test it with `node web/tests/online.cjs`. The project's documents are in [`documentation/`](documentation).
+
 ## Try the prototype
 
 Needs Python 3.12+ on Linux or macOS. From this folder:
