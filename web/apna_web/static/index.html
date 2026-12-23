@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>APNAMACROSASS</title>
+<link rel="icon" href="logo.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <img src="logo.svg" alt="" width="28" height="28">
+  <strong>APNAMACROSASS</strong>
+  <span class="tag" data-t="prototype"></span>
+  <label class="lang"><span class="sr" data-t="language"></span>
+    <select id="lang"><option value="mix">Hinglish</option><option value="hi">हिन्दी</option><option value="en">English</option></select>
+  </label>
+</header>
+
+<nav role="tablist" aria-label="Apna">
+  <button role="tab" id="tab-link" aria-controls="link" data-t="tabLink"></button>
+  <button role="tab" id="tab-ai" aria-controls="ai" data-t="tabAi"></button>
+  <button role="tab" id="tab-docs" aria-controls="docs" data-t="tabDocs"></button>
+  <button role="tab" id="tab-set" aria-controls="set" data-t="tabSet"></button>
+</nav>
+
+<main>
+  <p id="problem" class="banner" role="alert" hidden></p>
+
+  <section id="link" role="tabpanel" aria-labelledby="tab-link">
+    <h1 data-t="linkTitle"></h1>
+    <p class="muted" data-t="linkIntro"></p>
+    <form id="link-form">
+      <label for="url" data-t="linkLabel"></label>
+      <input id="url" type="text" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" required maxlength="5000" placeholder="https://example.com">
+      <label class="check"><input id="online" type="checkbox"> <span data-t="online"></span></label>
+      <div class="row">
+        <button class="primary" type="submit" data-t="check"></button>
+        <button type="button" id="qr" data-t="makeQr"></button>
+      </div>
+    </form>
+    <div id="result" aria-live="polite"></div>
+  </section>
+
+  <section id="ai" role="tabpanel" aria-labelledby="tab-ai" hidden>
+    <h1 data-t="aiTitle"></h1>
+    <p class="muted" id="ai-state"></p>
+    <div id="chat" aria-live="polite"></div>
+    <form id="chat-form">
+      <label for="ask" data-t="askLabel"></label>
+      <textarea id="ask" rows="3" maxlength="100000" required></textarea>
+      <label class="check"><input id="use-docs" type="checkbox"> <span data-t="useDocs"></span></label>
+      <label class="check" id="cloud-row" hidden><input id="cloud" type="checkbox"> <span data-t="preferCloud"></span></label>
+      <div class="row">
+        <button class="primary" type="submit" id="send" data-t="send"></button>
+        <button type="button" id="stop" data-t="stop" hidden></button>
+        <button type="button" id="clear" data-t="clear"></button>
+      </div>
+    </form>
+  </section>
+
+  <section id="docs" role="tabpanel" aria-labelledby="tab-docs" hidden>
+    <h1 data-t="docsTitle"></h1>
+    <p class="muted" data-t="docsIntro"></p>
+    <label for="file" data-t="fileLabel"></label>
+    <input id="file" type="file" multiple accept=".txt,.md,.csv,.log,.json,.py,.rs,.c,.cpp,.h,.js,.ts,.html,.css,.sql,.toml,.yaml,.yml,.sh,text/*">
+    <label class="check"><input id="private" type="checkbox" checked> <span data-t="private"></span></label>
+    <ul id="doc-list" class="list"></ul>
+  </section>
+
+  <section id="set" role="tabpanel" aria-labelledby="tab-set" hidden>
+    <h1 data-t="setTitle"></h1>
+    <fieldset>
+      <legend data-t="privacy"></legend>
+      <label class="check"><input type="radio" name="mode" value="local_only"> <span data-t="modeLocal"></span></label>
+      <label class="check"><input type="radio" name="mode" value="ask"> <span data-t="modeAsk"></span></label>
+    </fieldset>
+    <h2 data-t="models"></h2>
+    <ul id="backends" class="list"></ul>
+    <button type="button" id="refresh" data-t="refresh"></button>
+  </section>
+</main>
+
+<dialog id="approval" aria-labelledby="ap-title">
+  <h2 id="ap-title" data-t="apTitle"></h2>
+  <p id="ap-where"></p>
+  <p id="ap-hidden"></p>
+  <p data-t="apText"></p>
+  <pre id="ap-body" tabindex="0"></pre>
+  <div class="row">
+    <button id="ap-no" class="primary" data-t="apNo"></button>
+    <button id="ap-yes" data-t="apYes"></button>
+  </div>
+</dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>

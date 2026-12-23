@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "apna-link"
+version = "0.1.0"
+description = "Apna Link Inspector: defensive URL checks and QR codes (prototype)"
+requires-python = ">=3.12"
+dependencies = ["httpx>=0.28,<1", "segno>=1.6,<2"]
+
+[project.scripts]
+apna-link = "apna_link.cli:main"
+
+[tool.setuptools]
+packages = ["apna_link"]

@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "apna-ai"
+version = "0.1.0"
+description = "Apna AI: local-first AI router with privacy approval (prototype)"
+requires-python = ">=3.12"
+dependencies = ["fastapi>=0.115,<1", "httpx>=0.28,<1"]
+
+[tool.setuptools]
+packages = ["apna_ai"]
