@@ -4,6 +4,16 @@
 > the OS boots and installs in a virtual machine. It has not been tried on a real computer.
 > Everything else in this folder is **design only**. Each module README states its own status.
 
+## Screenshots
+
+Taken from the alpha OS running in a virtual machine.
+
+| Desktop | Link check |
+|---|---|
+| ![Desktop with the Apna theme](os/screenshots/desktop.png) | ![Link check warning about g00gle.com](os/screenshots/link-check.png) |
+| **Installer** | **Login after installation** |
+| ![Installer with disk encryption](os/screenshots/installer.png) | ![Login screen](os/screenshots/login.png) |
+
 ## Try the prototype
 
 Needs Python 3.12+ on Linux or macOS. From this folder:
