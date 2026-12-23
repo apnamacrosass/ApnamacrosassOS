@@ -99,3 +99,10 @@ python3-fastapi
 python3-uvicorn
 python3-httpx
 python3-segno
+
+# Installer (Calamares is removed from the installed system)
+calamares
+cracklib-runtime
+efibootmgr
+rsync
+squashfs-tools

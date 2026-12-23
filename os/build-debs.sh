@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Stage 2: turn first-party files into two Debian packages.
+# Stage 2: turn first-party files into Debian packages.
 # Usage: os/build-debs.sh OUT_DIR
 set -euo pipefail
 repo=$(cd "$(dirname "$0")/.." && pwd)
 out=${1:?Usage: build-debs.sh OUT_DIR}
-version=0.1.0
+version=0.2.0
 tmp=$(mktemp -d)
 trap 'rm -rf "${tmp:?}"' EXIT
 mkdir -p "$out"
@@ -53,7 +53,23 @@ done)
 install -m 755 "$repo/os/config/apna-dashboard.sh" "$p/usr/bin/apna-dashboard"
 cp "$repo/os/config/apna-dashboard.desktop" "$p/usr/share/applications/"
 
-for name in apna-desktop-theme apna-dashboard; do
+# Installer (removed from the system it installs)
+p=$tmp/apna-installer
+control apna-installer "calamares, cracklib-runtime, cryptsetup-initramfs, efibootmgr, kde-cli-tools, rsync, squashfs-tools, dosfstools, e2fsprogs, sudo, xdg-user-dirs, apna-desktop-theme" \
+  "APNAMACROSASS installer settings for the live system"
+src=$repo/os/installer
+mkdir -p "$p"/etc/{calamares/branding,xdg/autostart} "$p"/usr/{bin,lib/apna,share/applications}
+cp -r "$src/settings.conf" "$src/modules" "$p/etc/calamares/"
+cp -r "$src/branding/apna" "$p/etc/calamares/branding/"
+cp "$repo/branding/logo.svg" "$p/etc/calamares/branding/apna/"
+install -m 755 "$src/apna-install" "$p/usr/bin/"
+install -m 755 "$src/finish-install" "$p/usr/lib/apna/"
+install -m 755 "$src/apna-installer-icon" "$p/usr/lib/apna/installer-icon"
+cp "$src/apna-installer.desktop" "$p/usr/share/applications/"
+cp "$src/apna-installer-autostart.desktop" "$p/etc/xdg/autostart/"
+cp "$src/kscreenlockerrc" "$p/etc/xdg/"
+
+for name in apna-desktop-theme apna-dashboard apna-installer; do
   chmod -R u=rwX,go=rX "$tmp/$name"
   dpkg-deb --root-owner-group --build "$tmp/$name" "$out/${name}_${version}_all.deb"
 done

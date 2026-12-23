@@ -1,0 +1,27 @@
+---
+componentName: apna
+welcomeStyleCalamares: false
+welcomeExpandingLogo: false
+windowExpanding: normal
+windowSize: 1000px,640px
+windowPlacement: center
+strings:
+  productName: APNAMACROSASS
+  shortProductName: Apna
+  version: 0.2-alpha
+  shortVersion: "0.2"
+  versionedName: APNAMACROSASS 0.2-alpha
+  shortVersionedName: Apna 0.2
+  bootloaderEntryName: APNAMACROSASS
+  productUrl: https://github.com/apnamacrosass/ApnamacrosassOS
+images:
+  productLogo: "logo.svg"
+  productIcon: "logo.svg"
+  productWelcome: "logo.svg"
+slideshow: "show.qml"
+slideshowAPI: 2
+style:
+  SidebarBackground: "#0B0E0D"
+  SidebarText: "#B8C1BB"
+  SidebarTextCurrent: "#EEF2EF"
+  SidebarBackgroundCurrent: "#0C7F5C"

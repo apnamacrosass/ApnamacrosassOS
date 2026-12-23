@@ -1,0 +1,4 @@
+/* Calamares always writes partition names in black, so they need a light background. */
+PartitionLabelsView, PartitionLabelsView > QWidget {
+    background-color: #EEF2EF;
+}

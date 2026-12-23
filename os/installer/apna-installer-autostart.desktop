@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Apna installer icon
+Exec=/usr/lib/apna/installer-icon
+NoDisplay=true
+X-KDE-autostart-phase=1

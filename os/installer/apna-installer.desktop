@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Install Apna OS
+Name[hi]=Apna OS इंस्टॉल करें
+Comment=Put this system on a disk of this computer
+Comment[hi]=इस सिस्टम को कंप्यूटर की डिस्क पर डालें
+Exec=/usr/bin/apna-install
+Icon=apna-logo
+Categories=System;
+NoDisplay=false

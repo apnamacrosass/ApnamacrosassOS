@@ -4,7 +4,7 @@
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 work=$(realpath "${1:?Usage: build-iso.sh WORK_DIR}")
-version=0.1-alpha
+version=0.2-alpha
 name=APNAMACROSASS
 root=${work:?}/root
 iso=${work:?}/iso
@@ -31,12 +31,15 @@ in_root() { chroot "$root" env -i PATH=/usr/sbin:/usr/bin:/sbin:/bin HOME=/root 
 mkdir -p "$root/opt/apna-debs"
 cp "$work"/debs/*.deb "$root/opt/apna-debs/"
 in_root sh -c 'dpkg -i /opt/apna-debs/*.deb'
+# Our launcher replaces the one of Calamares, which would start without the needed settings.
+in_root dpkg-divert --quiet --local --rename --divert /usr/share/applications/calamares.desktop.off \
+  --add /usr/share/applications/calamares.desktop
 
 cat > "$root/usr/lib/os-release" <<EOF
 NAME="$name"
 PRETTY_NAME="$name $version"
 VERSION="$version"
-VERSION_ID="0.1"
+VERSION_ID="0.2"
 ID=apnamacrosass
 ID_LIKE="ubuntu debian"
 UBUNTU_CODENAME=resolute

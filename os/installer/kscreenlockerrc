@@ -1,0 +1,4 @@
+# Live system only: its user has an empty password, which nobody can guess on a lock screen.
+[Daemon]
+Autolock=false
+LockOnResume=false

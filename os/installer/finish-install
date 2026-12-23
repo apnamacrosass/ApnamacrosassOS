@@ -1,0 +1,12 @@
+#!/bin/sh
+# Runs inside the newly installed system: take out what only the live system needs, then
+# make the initramfs, which the ISO keeps outside the system image.
+set -eu
+export DEBIAN_FRONTEND=noninteractive
+rm -rf /opt/apna-debs
+rm -f /etc/casper.conf
+for kernel in /boot/vmlinuz-*; do
+  [ -e "/boot/initrd.img-${kernel#/boot/vmlinuz-}" ] || : > "/boot/initrd.img-${kernel#/boot/vmlinuz-}"
+done
+apt-get purge -y --autoremove casper calamares calamares-data apna-installer
+update-initramfs -c -k all

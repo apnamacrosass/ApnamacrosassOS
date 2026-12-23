@@ -1,7 +1,7 @@
 # APNAMACROSASS: Ecosystem Blueprint
 
 > **Status:** a first **prototype** of Apna AI, Link Inspector and a local dashboard works, and an **alpha** live ISO of
-> the OS boots in a virtual machine. It has not been tried on a real computer and has no installer.
+> the OS boots and installs in a virtual machine. It has not been tried on a real computer.
 > Everything else in this folder is **design only**. Each module README states its own status.
 
 ## Try the prototype

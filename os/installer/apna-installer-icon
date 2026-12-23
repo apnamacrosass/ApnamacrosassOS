@@ -1,0 +1,6 @@
+#!/bin/sh
+# Live session only: put the installer on the desktop.
+[ -e /cdrom/casper/filesystem.squashfs ] || exit 0
+folder=$(xdg-user-dir DESKTOP)
+mkdir -p "$folder"
+install -m 755 /usr/share/applications/apna-installer.desktop "$folder/"

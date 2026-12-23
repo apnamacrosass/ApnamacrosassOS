@@ -1,6 +1,7 @@
 """Boot an ISO in QEMU and control it. Needs qemu-system-x86, and ovmf for UEFI.
 
-python3 os/tests/vm.py start ISO DIR [--bios] [--append "kernel options"]
+python3 os/tests/vm.py start ISO DIR [--bios] [--append "kernel options"] [--disk FILE]
+python3 os/tests/vm.py start none DIR [--bios] --disk FILE     start the system installed on FILE
 python3 os/tests/vm.py shot DIR NAME.png     take a screenshot
 python3 os/tests/vm.py key DIR ret           press a key, or a combination such as alt-f1
 python3 os/tests/vm.py type DIR "text"       type simple text
@@ -22,7 +23,7 @@ OVMF = Path("/usr/share/OVMF")
 KEYS = {" ": "spc", "\n": "ret", "-": "minus", "=": "equal", ".": "dot", "/": "slash", ",": "comma"}
 KEYS |= {";": "semicolon", "'": "apostrophe"}
 SHIFTED = {"_": "minus", ":": "semicolon", "?": "slash", "|": "backslash", ">": "dot", '"': "apostrophe"}
-SHIFTED |= {"&": "7", "$": "4", "*": "8", "(": "9", ")": "0", "~": "grave_accent", "+": "equal"}
+SHIFTED |= {"<": "comma", "&": "7", "$": "4", "*": "8", "(": "9", ")": "0", "~": "grave_accent", "+": "equal"}
 
 
 class Qmp:
@@ -50,7 +51,7 @@ class Qmp:
         time.sleep(0.15)
 
 
-def start(iso: Path, folder: Path, bios: bool, append: str) -> None:
+def start(iso: Path | None, folder: Path, bios: bool, append: str, disk: Path | None) -> None:
     folder.mkdir(parents=True, exist_ok=True)
     kvm = os.access("/dev/kvm", os.W_OK)
     command = [
@@ -63,9 +64,20 @@ def start(iso: Path, folder: Path, bios: bool, append: str) -> None:
         "-chardev",
         f"socket,id=serial,path={folder}/serial.sock,server=on,wait=off,logfile={folder}/serial.log",
         "-qmp", f"unix:{folder}/qmp.sock,server=on,wait=off",
-        "-drive", f"file={iso},media=cdrom,readonly=on,if=none,id=cd",
-        "-device", "ide-cd,drive=cd,bootindex=1", "-daemonize", "-pidfile", f"{folder}/pid",
+        "-daemonize", "-pidfile", f"{folder}/pid",
     ]  # fmt: skip
+    if iso:
+        command += ["-drive", f"file={iso},media=cdrom,readonly=on,if=none,id=cd"]
+        command += ["-device", "ide-cd,drive=cd,bootindex=1"]
+    if disk:
+        if not disk.exists():
+            subprocess.run(["qemu-img", "create", "-q", "-f", "qcow2", disk, "25G"], check=True)
+        command += [
+            "-drive",
+            f"file={disk},if=none,id=hd,cache=unsafe",
+            "-device",
+            "virtio-blk,drive=hd,bootindex=2",
+        ]
     if append:  # start the kernel directly to add options; this skips the boot loader
         for name in ("vmlinuz", "initrd"):
             subprocess.run(
@@ -76,7 +88,8 @@ def start(iso: Path, folder: Path, bios: bool, append: str) -> None:
         command += ["-kernel", f"{folder}/vmlinuz", "-initrd", f"{folder}/initrd"]
         command += ["-append", f"boot=casper {append}"]
     if not bios:  # UEFI with Microsoft keys, so Secure Boot is checked for real
-        shutil.copy(OVMF / "OVMF_VARS_4M.ms.fd", folder / "vars.fd")
+        if iso:  # an installed system keeps the boot entries that its installation made
+            shutil.copy(OVMF / "OVMF_VARS_4M.ms.fd", folder / "vars.fd")
         command += [
             "-global", "driver=cfi.pflash01,property=secure,value=on",
             "-drive", f"if=pflash,format=raw,readonly=on,file={OVMF}/OVMF_CODE_4M.secboot.fd",
@@ -108,9 +121,12 @@ def main() -> None:
     ap.add_argument("args", nargs="+")
     ap.add_argument("--bios", action="store_true")
     ap.add_argument("--append", default="")
+    ap.add_argument("--disk", type=Path)
     o = ap.parse_args()
     if o.action == "start":
-        return start(Path(o.args[0]).resolve(), Path(o.args[1]).resolve(), o.bios, o.append)
+        iso = None if o.args[0] == "none" else Path(o.args[0]).resolve()
+        disk = o.disk.resolve() if o.disk else None
+        return start(iso, Path(o.args[1]).resolve(), o.bios, o.append, disk)
     if o.action == "sh":
         raise SystemExit(shell(Path(o.args[0]), o.args[1]))
     qmp = Qmp(Path(o.args[0]))
