@@ -18,7 +18,7 @@ Taken from the alpha OS running in a virtual machine.
 
 [`docs/`](docs) is a small web version for phones and computers: link check, QR code, notes and a calculator.
 It is not the full OS and has no AI. Everything runs in the visitor's browser. Any static host can serve the
-folder; on GitHub: Settings > Pages > Deploy from a branch > `main`, `/docs`.
+folder. It is live at <https://apnamacrosass.github.io/ApnamacrosassOS/>, where the root `index.html` opens it.
 Test it with `node web/tests/online.cjs`. The project's documents are in [`documentation/`](documentation).
 
 ## Try the prototype
